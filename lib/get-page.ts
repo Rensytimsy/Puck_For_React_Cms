@@ -1,11 +1,20 @@
 import { Data } from "@puckeditor/core";
-import fs from "fs";
+import { prisma } from "../app/api/cms/[[...puckPath]]/route";
+export async function getPage(path: string): Promise<Data | null> {
+  const page = await prisma.cmsContent.findUnique({
+    where: {
+      path,
+    },
+  });
 
-// Replace with call to your database
-export const getPage = (path: string) => {
-  const allData: Record<string, Data> | null = fs.existsSync("database.json")
-    ? JSON.parse(fs.readFileSync("database.json", "utf-8"))
-    : null;
+  if (!page) {
+    return null;
+  }
 
-  return allData ? allData[path] : null;
-};
+  // If your Prisma model is:
+  // data String
+  return page.data as Data;
+
+  // If you change the field to Json, replace the line above with:
+  // return page.data as Data;
+}

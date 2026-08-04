@@ -1,1 +1,183 @@
-{"/":{"root":{"props":{"pageTitle":"Blog Article","metaDescription":"","ogImageUrl":"","canonicalUrl":"","showReadingProgressBar":true,"showAuthorAtBottom":false,"title":""}},"content":[{"type":"Breadcrumb","props":{"items":[{"label":"Home","url":"/"},{"label":"Blog","url":"/blog"},{"label":"about"}],"id":"Breadcrumb-aad8a14a-dfe9-4313-8b91-8f61de9872dc"}},{"type":"Hero","props":{"title":"Building Modern Web Applications","subtitle":"A deep dive into block-based CMS architecture and React components.","category":"Software Engineering","publishedAt":"July 30, 2026","readTime":"5 min read","coverImageUrl":"","tags":[{"tag":"React"},{"tag":"CMS"},{"tag":"Rect"},{"tag":"Nextjs"},{}],"id":"Hero-8b7c0cc3-82a3-42fb-857d-6d79afe8e894"}},{"type":"TableOfContents","props":{"heading":"In this article","items":[{"label":"Introduction","anchorId":"introduction"},{"label":"Getting started"}],"id":"TableOfContents-282c476a-2cf3-4043-a335-b4f8a38f5b34"}},{"type":"HeadingBlock","props":{"title":"Puck For CMS","anchorId":"Puck For CMS","level":"h1","id":"HeadingBlock-31be7d78-2049-40da-8e67-a186a9e31cfa"}},{"type":"ImageBlock","props":{"imageUrl":"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80","altText":"Developer workspace","caption":"coding a cms tool in react has never been this easy","id":"ImageBlock-245a0b05-2436-42d1-b00a-fb46d74e77cf"}},{"type":"Paragraph","props":{"text":"The phrase \"Artificial Intelligence\" used to conjure images of sci-fi dystopias—sleek robots taking over the world. Today, the reality is far quieter but profoundly more impactful. AI isn’t arriving; it has arrived. It's in our pockets, our vehicles, and increasingly, in our workplaces. This technological revolution has triggered a valid and urgent conversation: will AI replace our jobs?The candid answer is yes. Some jobs will be replaced by AI. To understand this shift without giving in to panic, we must look rationally at why this replacement is happening. It isn’t about machines developing malice; it is about the economics of efficiency, the nature of cognitive automation, and the fundamental reimagining of human labor.  ","id":"Paragraph-c9dfba1e-2c31-4ced-8eda-29d532c24123"}},{"type":"Paragraph","props":{"text":"The Economics of Efficiency: Why Businesses Choose AIAt its core, the driving force behind the adoption of AI is the same force that fueled the Industrial Revolution: efficiency. Businesses exist to maximize output while minimizing input (cost and time). For many tasks, AI has become the mathematically superior option.Unlike human workers, AI systems do not require sleep, healthcare, vacations, or sick leave. They can operate 24 hours a day, 365 days a year, with absolute consistency. In industries where margins are thin and high productivity is paramount, the financia","id":"Paragraph-edb668a2-bf4d-444b-8f30-e14699bcff49"}},{"type":"Paragraph","props":{"text":"In industries where margins are thin and high productivity is paramount, the financial incentive to replace human labor with automated systems is overwhelming.  Consider a modern manufacturing plant. If an AI-driven robotic arm can assemble components faster, with fewer errors, and at a lower long-term cost than a human technician, the business is economically compelled to automate that role. In customer service, if an AI chatbot can instantly handle 90% of basic inquiries—tracking packages, resetting passwords, scheduling appointments—the necessity for a massive human call center diminishes dramatically. It isn’t personal; it is purely mathematical.Automating the Routine: Beyond Physical RobotsWhen we talk about job replacement, many people still imagine physical robots on assembly lines. However, the true disruptive power of modern AI—specifically Generative AI—lies in its ability to automate cognitive routine.","id":"Paragraph-fb9ec917-1482-4ec9-a1e6-a38572331121"}},{"type":"Gallery","props":{"columns":"3","images":[{"imageUrl":"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80","altText":"Gallery image"},{"imageUrl":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6BqTbPw4lRwHAgFOiVvj3FT7Rf9tmDHqN_DuyGMrQhw&s=10"},{"imageUrl":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXYrko3JVgqDSAyA7bLjzQfRLI_Wi5LPcpLNqVx37ks5Rfh5_QjiP_0Nq2&s=10"}],"id":"Gallery-f71839a7-969e-4b8d-95b0-108cab608684"}},{"type":"Blockquote","props":{"quote":"We can only move forward by not looking back, otherwise you are stil on the same spot.","attribution":"","id":"Blockquote-c149605a-ef8d-40be-bc6c-454ce522d8aa"}},{"type":"Callout","props":{"type":"info","title":"","text":"Pro tip: Its better to embbed than create an existing tech.","id":"Callout-4723be05-af01-45d5-be77-d08e02da34e9"}},{"type":"ButtonCTA","props":{"label":"Subscribe for more","url":"#","style":"primary","openInNewTab":true,"id":"ButtonCTA-41db714a-72e2-4263-93da-6ee80bdea58f"}},{"type":"PostNavigation","props":{"prevTitle":"prev","prevUrl":"next","nextTitle":"","nextUrl":"","id":"PostNavigation-186cd803-4cd3-4f45-b061-3d7b46138f4e"}},{"type":"Comments","props":{"heading":"Comments","provider":"native","id":"Comments-fbae10d6-c151-48e8-87f3-c48758748ba5"}}],"zones":{}}}
+{
+    "/": {
+        "content": [
+            {
+                "props": {
+                    "id": "Breadcrumb-aad8a14a-dfe9-4313-8b91-8f61de9872dc",
+                    "items": [
+                        {
+                            "label": "Home",
+                            "url": "/"
+                        },
+                        {
+                            "label": "Blog",
+                            "url": "/blog"
+                        },
+                        {
+                            "label": "about"
+                        }
+                    ]
+                },
+                "type": "Breadcrumb"
+            },
+            {
+                "props": {
+                    "category": "Software Engineering",
+                    "coverImageUrl": "",
+                    "id": "Hero-8b7c0cc3-82a3-42fb-857d-6d79afe8e894",
+                    "publishedAt": "July 30, 2026",
+                    "readTime": "5 min read",
+                    "subtitle": "A deep dive into block-based CMS architecture and React components.",
+                    "tags": [
+                        {
+                            "tag": "React"
+                        },
+                        {
+                            "tag": "CMS"
+                        },
+                        {
+                            "tag": "Rect"
+                        },
+                        {
+                            "tag": "Nextjs"
+                        },
+                        {}
+                    ],
+                    "title": "Building Modern Web Applications"
+                },
+                "type": "Hero"
+            },
+            {
+                "props": {
+                    "heading": "In this article",
+                    "id": "TableOfContents-282c476a-2cf3-4043-a335-b4f8a38f5b34",
+                    "items": [
+                        {
+                            "anchorId": "introduction",
+                            "label": "Introduction"
+                        },
+                        {
+                            "label": "Getting started"
+                        }
+                    ]
+                },
+                "type": "TableOfContents"
+            },
+            {
+                "props": {
+                    "anchorId": "Puck For CMS",
+                    "id": "HeadingBlock-31be7d78-2049-40da-8e67-a186a9e31cfa",
+                    "level": "h1",
+                    "title": "Puck For CMS"
+                },
+                "type": "HeadingBlock"
+            },
+            {
+                "props": {
+                    "altText": "Developer workspace",
+                    "caption": "coding a cms tool in react has never been this easy",
+                    "id": "ImageBlock-245a0b05-2436-42d1-b00a-fb46d74e77cf",
+                    "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+                },
+                "type": "ImageBlock"
+            },
+            {
+                "props": {
+                    "id": "Paragraph-c9dfba1e-2c31-4ced-8eda-29d532c24123",
+                    "text": "The phrase \"Artificial Intelligence\" used to conjure images of sci-fi dystopias—sleek robots taking over the world. Today, the reality is far quieter but profoundly more impactful. AI isn’t arriving; it has arrived. It's in our pockets, our vehicles, and increasingly, in our workplaces. This technological revolution has triggered a valid and urgent conversation: will AI replace our jobs?The candid answer is yes. Some jobs will be replaced by AI. To understand this shift without giving in to panic, we must look rationally at why this replacement is happening. It isn’t about machines developing malice; it is about the economics of efficiency, the nature of cognitive automation, and the fundamental reimagining of human labor.  "
+                },
+                "type": "Paragraph"
+            },
+            {
+                "props": {
+                    "id": "Paragraph-edb668a2-bf4d-444b-8f30-e14699bcff49",
+                    "text": "The Economics of Efficiency: Why Businesses Choose AIAt its core, the driving force behind the adoption of AI is the same force that fueled the Industrial Revolution: efficiency. Businesses exist to maximize output while minimizing input (cost and time). For many tasks, AI has become the mathematically superior option.Unlike human workers, AI systems do not require sleep, healthcare, vacations, or sick leave. They can operate 24 hours a day, 365 days a year, with absolute consistency. In industries where margins are thin and high productivity is paramount, the financia"
+                },
+                "type": "Paragraph"
+            },
+            {
+                "props": {
+                    "id": "Paragraph-fb9ec917-1482-4ec9-a1e6-a38572331121",
+                    "text": "In industries where margins are thin and high productivity is paramount, the financial incentive to replace human labor with automated systems is overwhelming.  Consider a modern manufacturing plant. If an AI-driven robotic arm can assemble components faster, with fewer errors, and at a lower long-term cost than a human technician, the business is economically compelled to automate that role. In customer service, if an AI chatbot can instantly handle 90% of basic inquiries—tracking packages, resetting passwords, scheduling appointments—the necessity for a massive human call center diminishes dramatically. It isn’t personal; it is purely mathematical.Automating the Routine: Beyond Physical RobotsWhen we talk about job replacement, many people still imagine physical robots on assembly lines. However, the true disruptive power of modern AI—specifically Generative AI—lies in its ability to automate cognitive routine."
+                },
+                "type": "Paragraph"
+            },
+            {
+                "props": {
+                    "columns": "3",
+                    "id": "Gallery-f71839a7-969e-4b8d-95b0-108cab608684",
+                    "images": [
+                        {
+                            "altText": "Gallery image",
+                            "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
+                        },
+                        {
+                            "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6BqTbPw4lRwHAgFOiVvj3FT7Rf9tmDHqN_DuyGMrQhw&s=10"
+                        },
+                        {
+                            "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXYrko3JVgqDSAyA7bLjzQfRLI_Wi5LPcpLNqVx37ks5Rfh5_QjiP_0Nq2&s=10"
+                        }
+                    ]
+                },
+                "type": "Gallery"
+            },
+            {
+                "props": {
+                    "attribution": "",
+                    "id": "Blockquote-c149605a-ef8d-40be-bc6c-454ce522d8aa",
+                    "quote": "We can only move forward by not looking back, otherwise you are stil on the same spot."
+                },
+                "type": "Blockquote"
+            },
+            {
+                "props": {
+                    "id": "Callout-4723be05-af01-45d5-be77-d08e02da34e9",
+                    "text": "Pro tip: Its better to embbed than create an existing tech.",
+                    "title": "",
+                    "type": "info"
+                },
+                "type": "Callout"
+            },
+            {
+                "props": {
+                    "id": "ButtonCTA-41db714a-72e2-4263-93da-6ee80bdea58f",
+                    "label": "Subscribe for more",
+                    "openInNewTab": true,
+                    "style": "primary",
+                    "url": "#"
+                },
+                "type": "ButtonCTA"
+            },
+            {
+                "props": {
+                    "id": "PostNavigation-186cd803-4cd3-4f45-b061-3d7b46138f4e",
+                    "nextTitle": "",
+                    "nextUrl": "",
+                    "prevTitle": "prev",
+                    "prevUrl": "next"
+                },
+                "type": "PostNavigation"
+            },
+            {
+                "props": {
+                    "heading": "Comments",
+                    "id": "Comments-fbae10d6-c151-48e8-87f3-c48758748ba5",
+                    "provider": "native"
+                },
+                "type": "Comments"
+            }
+        ],
+        "root": {
+            "props": {
+                "canonicalUrl": "",
+                "metaDescription": "",
+                "ogImageUrl": "",
+                "pageTitle": "Blog Article",
+                "showAuthorAtBottom": false,
+                "showReadingProgressBar": true,
+                "title": ""
+            }
+        },
+        "zones": {}
+    }
+}

@@ -32,7 +32,7 @@ function EditorLayout({ path }: { path: string }) {
   };
 
   return (
-    <div className="flex h-screen flex-col bg-blue-300 font-sans text-slate-100">
+    <div className="flex h-screen flex-col bg-gray-200 font-sans text-slate-100">
       {/* Top Navbar */}
       <header className="flex h-14 items-center justify-between border-b border-slate-800 bg-slate-900 px-6">
         <div className="flex items-center gap-3">

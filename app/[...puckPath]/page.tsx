@@ -13,6 +13,7 @@ export async function generateMetadata({
   const path = `/${puckPath.join("/")}`;
 
   const page = await getPage(path);
+  // console.log(page.root.props)
 
   return {
     title: page?.root?.props?.title ?? "Untitled Page",
@@ -35,7 +36,7 @@ export default async function Page({
     notFound();
   }
 
-  return <Client data={data?.data} />;
+  return <Client data={data} />;
 }
 
 // Force static rendering

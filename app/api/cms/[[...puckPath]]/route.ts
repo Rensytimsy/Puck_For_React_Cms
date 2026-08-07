@@ -1,8 +1,7 @@
 // app/api/cms/[[...puckPath]]/route.ts
-import { PrismaClient } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "../../../../lib/prisma"
 
-export const prisma = new PrismaClient();
 
 interface RouteParams {
   params: Promise<{
@@ -10,65 +9,110 @@ interface RouteParams {
   }>;
 }
 
-// -------------------------------------------------------------
-// GET: Fetch layout data for a given page path
-// -------------------------------------------------------------
-export async function GET(req: NextRequest, { params }: RouteParams) {
+
+export interface CmsBlogRecord {
+  id: number;
+  path: string;
+  data: JSON;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export async function GET(
+  req: NextRequest,
+  { params }: RouteParams
+) {
   try {
     const resolvedParams = await params;
     const puckPathArray = resolvedParams.puckPath ?? [];
-    const path = `/${puckPathArray.join("/")}`;
 
-    const record = await prisma.cmsContent.findUnique({
-      where: { path },
+    if (puckPathArray.length > 0) {
+      const path = `/${puckPathArray.join("/")}`;
+
+      const record = await prisma.cmsBlog.findUnique({
+        where: { path },
+      });
+
+      if (!record) {
+        return NextResponse.json(
+          {
+            message: "Page content not found",
+            path,
+          },
+          { status: 404 }
+        );
+      }
+
+      return NextResponse.json(record.data);
+    }
+
+    const records = await prisma.cmsBlog.findMany({
+      orderBy: {
+        createdAt: "desc",
+      },
     });
 
-    if (!record) {
+    if (records.length === 0) {
       return NextResponse.json(
-        { message: "Page content not found", path },
+        {
+          message: "No blogs found",
+        },
         { status: 404 }
       );
     }
 
-    // Parse DB string back to JSON object for Puck
-    const puckData = JSON.parse(record.data);
-    return NextResponse.json(puckData);
+    return NextResponse.json(records);
+
   } catch (error) {
     console.error("Prisma GET Error:", error);
+
     return NextResponse.json(
-      { message: "Failed to fetch page content" },
+      {
+        message: "Failed to fetch page content",
+      },
       { status: 500 }
     );
   }
 }
 
-// -------------------------------------------------------------
-// POST: Save or Update (Upsert) layout JSON by page path
-// -------------------------------------------------------------
+
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ puckPath?: string[] }> }
 ) {
-  const { puckPath } = await params;
+  try {
+    const { puckPath } = await params;
 
-  const path = "/" + (puckPath ?? []).join("/");
+    const path = "/" + (puckPath ?? []).join("/");
 
-  const body = await request.json();
+    const body = await request.json();
 
-  console.log(body);
+    console.log("Path:", path);
+    console.log("Body:", body);
 
-  await prisma.cmsContent.upsert({
-    where: {
-      path,
-    },
-    create: {
-      path,
-      data: body,
-    },
-    update: {
-      data: body,
-    },
-  });
+    const result = await prisma.cmsBlog.upsert({
+      where: { path },
+      create: {
+        path,
+        data: body,
+      },
+      update: {
+        data: body,
+      },
+    });
 
-  return Response.json({ success: true });
+    console.log(result);
+
+    return Response.json({ success: true });
+  } catch (error) {
+    console.error("POST ERROR:", error);
+
+    return Response.json(
+      {
+        message: "Failed",
+        error: String(error),
+      },
+      { status: 500 }
+    );
+  }
 }

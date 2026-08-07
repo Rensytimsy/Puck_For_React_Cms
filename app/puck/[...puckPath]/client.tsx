@@ -114,9 +114,9 @@ function EditorLayout({ path }: { path: string }) {
 
 // --- Exported Main Client Wrapper ---
 export function Client({ path, data }: { path: string; data: Partial<Data> }) {
-  console.log(data?.data); //eslint-disable-line
+  console.log(data); //eslint-disable-line
 
-  const initialData = (data?.data || data || { content: [], root: {} }) as Data;
+  const initialData = (data || data || { content: [], root: {} }) as Data;
 
   return (
     <Puck

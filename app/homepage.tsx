@@ -118,7 +118,7 @@ export default function HomePage({
             <h1 className="font-display mt-6 text-5xl md:text-7xl font-semibold leading-[1.05] tracking-tight">
                 Learn Inspire
                 <br />
-                Educate.
+                Educate and Build
             </h1>
 
             <p className={`${merriweather.className} mt-6 max-w-xl text-base md:text-lg text-black leading-relaxed`}>

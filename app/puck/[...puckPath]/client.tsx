@@ -55,16 +55,16 @@ function EditorLayout({ path }: { path: string }) {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => history.undo()}
-            disabled={!history.canUndo}
+            onClick={() => history.back()}
+            disabled={!history.hasPast}
             className="rounded bg-white px-3 py-1.5 text-xs text-black font-medium transition-colors hover:bg-white disabled:opacity-40"
           >
             Undo
           </button>
           <button
             type="button"
-            onClick={() => history.redo()}
-            disabled={!history.canRedo}
+            onClick={() => history.forward()}
+            disabled={!history.hasFuture}
             className="rounded bg-white px-3 py-1.5 text-xs text-black font-medium transition-colors hover:bg-white disabled:opacity-40"
           >
             Redo

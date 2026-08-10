@@ -6,7 +6,9 @@ import {
     DM_Sans, 
     Lora,
     Space_Grotesk,
-    Merriweather
+    Merriweather,
+    Fraunces,
+    Inter
 } from "next/font/google"
 
 
@@ -46,6 +48,17 @@ export const source_serif_4 = Source_Serif_4({
 })
 
 export const merriweather = Merriweather({
+    variable: "--font-merriweather",
+    weight: ["300", "400", "500"]
+})
+
+
+export const fraunces = Fraunces({
+    variable: "--font-merriweather",
+    weight: ["300", "400", "500"]
+})
+
+export const inter = Inter({
     variable: "--font-merriweather",
     weight: ["300", "400", "500"]
 })

@@ -7,6 +7,8 @@ import { useState, useEffect } from "react";
 import { GetBlogs } from "../lib/get_cms_data";
 import { ArrowRight } from "lucide-react";
 import { dm_sans, dm_serif_text, space_grotesk, merriweather } from "../lib/fonts";
+import BlogHeroSection from "./components/blogHeroSection";
+
 import {
   ArrowUpRight,
   Search,
@@ -80,46 +82,8 @@ export default function HomePage({
           .font-mono-brand { font-family: 'JetBrains Mono', monospace; }
         `}</style>
 
-        {/* Hero section */}
-        {/* decorative circle background */}
-        {/* main hero section div */}
-        <div className="bg-[#711A75] max-w-7xl min-h-[500px] my-2 rounded-xl relative mx-auto flex max-w-7xl flex-col gap-10 px-6 pb-16 pt-6 md:flex-row md:items-end md:justify-between md:px-12 md:pb-24">
-          {/* decorative cricle top right  */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
-        <div className="pointer-events-none absolute right-10 top-16 h-64 w-64 rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.10)" }} />
-        <div className="pointer-events-none absolute right-40 -top-10 h-52 w-52 rounded-full border" style={{ borderColor: "rgba(255,255,255,0.15)" }} />
-        {/* decorative cricles bottom left */}
-                <div className="pointer-events-none absolute -left-24 -bottom-24 h-96 w-96 rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
-        <div className="pointer-events-none absolute left-10 bottom-16 h-64 w-64 rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.10)" }} />
-        <div className="pointer-events-none absolute left-40 -bottom-10 h-52 w-52 rounded-full border" style={{ borderColor: "rgba(255,255,255,0.15)" }} />
-          <div className="max-w-xl">
-            <p className="font-body text-sm font-medium text-white/80">Blog, Articles, videos</p>
-            <h1 className="font-display mt-3 text-3xl font-semibold leading-[1.15] text-white sm:text-4xl md:text-5xl">
-              The Signal: Stories, Guides, and Deep Dives from RtStudio
-            </h1>
-          </div>
-
-          <div className="max-w-sm md:pb-1">
-            <p className="font-body text-sm leading-relaxed text-white/80">
-              Subscribe for more informative stories, and up to date trends
-            </p>
-            <form className="mt-4 flex items-center gap-2 rounded-lg bg-white p-1.5 pl-4">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full bg-transparent text-sm outline-none"
-                style={{ color: C.ink }}
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-md px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                style={{ backgroundColor: C.magenta }}
-              >
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
+        {/* Blog hero section field  */}
+        <BlogHeroSection blogs={blogs}/>
 
 
 
@@ -131,8 +95,8 @@ export default function HomePage({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden rounded-[26.5px] bg-[#1F0D14]">
               <div className="relative h-52 lg:h-full min-h-[320px] overflow-hidden">
                 <img
-                  src={blogs[0].data.data.content[0].props.coverImageUrl}
-                  alt={blogs[0].data.data.content[0].props.title}
+                  src={blogs[1].data.data.content[0].props.coverImageUrl}
+                  alt={blogs[1].data.data.content[0].props.title}
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#180A0A]/70 via-transparent to-transparent lg:bg-gradient-to-r" />
@@ -141,15 +105,15 @@ export default function HomePage({
               <div className="flex flex-col justify-center p-8 md:p-12">
                 <div className="flex items-center gap-3">
                   <span className={`font-mono-brand rounded-full  px-3 py-1 underline text-md uppercase tracking-wider text-blue-400 hover:cursor-pointer ${merriweather.className}`}>
-                    #{blogs[0].data.data.content[0].props.category}
+                    #{blogs[1].data.data.content[0].props.category}
                   </span>
                   <span className="font-mono-brand text-md text-white">
-                    {blogs[0].data.data.content[0].props.publishedAt}
+                    {blogs[1].data.data.content[0].props.publishedAt}
                   </span>
                 </div>
 
                 <h2 className={`font-display mt-5 text-3xl text-white md:text-4xl font-semibold leading-tight ${space_grotesk.className}`}>
-                  {blogs[0].data.data.content[0].props.title}
+                  {blogs[1].data.data.content[0].props.title}
                 </h2>
 
                 <p className={`mt-4 text-white leading-relaxed ${merriweather.className}`}>
@@ -158,15 +122,15 @@ export default function HomePage({
 
                 <div className="mt-8 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <img
+                    {/* <img
                       src={blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.avatarUrl}
                       alt={blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props}
                       className="h-9 w-9 rounded-full object-cover ring-1 text-white ring-[#F582A7]/30"
-                    />
+                    /> */}
                     <div>
-                      <p className={`${merriweather.className} text-sm font-medium text-white`}>{blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.name}</p>
+                      {/* <p className={`${merriweather.className} text-sm font-medium text-white`}>{blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.name}</p> */}
                       <p className="flex items-center gap-1 text-xs text-white">
-                        <Clock size={11} /> {blogs[0].data.data.content[0].props.readTime}
+                        <Clock size={11} /> {blogs[1].data.data.content[0].props.readTime}
                       </p>
                     </div>
                   </div>
@@ -196,8 +160,8 @@ export default function HomePage({
                   key={categories}
                   onClick={() => setActiveCategory(categories)}
                   className={`rounded-full px-5 py-2 text-sm font-medium transition-colors hover:cursor-pointer ${categories
-                      ? "bg-[#F10086] text-white"
-                      : "bg-white/[0.03] text-[#711A75] border border-[#711A75] hover:border-[#F582A7]/40 hover:text-[#711A75]"
+                    ? "bg-[#F10086] text-white"
+                    : "bg-white/[0.03] text-[#711A75] border border-[#711A75] hover:border-[#F582A7]/40 hover:text-[#711A75]"
                     }`}
                 >
                   {categories}

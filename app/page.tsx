@@ -1,6 +1,7 @@
 import HomePage from "./homepage"
 import { unstable_cache } from "next/cache";
-import {prisma} from "../lib/prisma"
+import {prisma} from "../lib/prisma";
+import BlogHeroSection from './components/blogHeroSection';
 
 export const GetBlogs = unstable_cache(
     async() => {
@@ -16,5 +17,9 @@ export const GetBlogs = unstable_cache(
 
 export default async function Page(){
     const data = await GetBlogs()
-    return <HomePage blogs={data}/>
+    return (
+    <div>
+        <HomePage blogs={data}/>
+    </div>
+)
 }

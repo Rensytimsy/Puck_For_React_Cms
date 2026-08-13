@@ -194,19 +194,6 @@ export default function HomePage({
               </p>
 
               <div className="mt-8 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.avatarUrl}
-                    alt={blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props}
-                    className="h-9 w-9 rounded-full object-cover ring-1 text-white ring-[#F582A7]/30"
-                  />
-                  <div>
-                    <p className={`${merriweather.className} text-sm font-medium text-white`}>{blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.name}</p>
-                    <p className="flex items-center gap-1 text-xs text-white">
-                      <Clock size={11} /> {blogs[0].data.data.content[0].props.readTime}
-                    </p>
-                  </div>
-                </div>
 
                 <a href={blogs[0].data.path}>
                     <button className="group flex h-11 w-11 items-center justify-center rounded-full bg-[#F10086] transition-transform hover:scale-105">

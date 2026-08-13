@@ -80,9 +80,9 @@ const heroPost: Post = {
 const featuredPost: Post = {
   category: "Marketing",
   date: "18 Feb",
-  title: "Ready, Set, Grow: Taking Your SME Digital",
+  title: "Digital Marketing Insights for Growing Businesses",
   excerpt:
-    "A storefront on Instagram isn't a strategy. Here's the minimum digital setup that actually moves sales for a Kenyan small business, and the order to build it in ... ",
+    "Practical digital marketing knowledge to help businesses build visibility, attract customers, and grow online.",
   image: "",
 };
 
@@ -189,10 +189,10 @@ export default function BlogHeroSection({blogs} : {blogs: any}) {
 
       <div className={`${fraunces.className} bento-grid mx-auto grid max-w-6xl gap-5`}>
         {/* Hero card */}
-        <HeroCard data={heroPostData} area="hero" />
+        <HeroCard data={heroPostData} allblogs={blogs} area="hero" />
 
         {/* Featured tinted card */}
-        <FeaturedCard post={featuredPost} links={featuredLinks} area="mid" />
+        <FeaturedCard post={featuredPost} allblogs={blogs} links={featuredLinks} area="mid" />
 
         {/* Side image card */}
         <SideCard data={sidePostData} area="side" />
@@ -211,11 +211,13 @@ export default function BlogHeroSection({blogs} : {blogs: any}) {
 // Sub-components
 // ---------------------------------------------------------------------------
 
-function HeroCard({ data, area }: {data: HeroPostProps, area: string}) {
+function HeroCard({ data, area, allblogs }: {data: HeroPostProps, area: string, allblogs:HeroPostProps[]}) {
   const {title, coverImageUrl, category} = data?.data?.data?.content[0]?.props;
+  
   const {createdAt} = data;
   const formattedDate = formatDate(createdAt);
-  console.log(formattedDate)
+  const recent_blogs = allblogs.slice(0, 3).map((b, i) => b?.path.split("/").slice(2, b.path.length));
+  // console.log(recent_blogs.map((b, i) => b?.path.split("/").slice(2, b.path.length)));
 
   return (
     <article
@@ -252,11 +254,17 @@ function FeaturedCard({
   post,
   links,
   area,
+  allblogs
 }: {
   post: Post;
   links: string[];
   area: string;
+  allblogs: HeroPostProps[]
 }) {
+
+  const recent_blogs = allblogs?.slice(0, 3).map((b, i) => b?.path.split("/").slice(2, b.path.length));
+  console.log(recent_blogs)
+
   return (
     <article
       className="relative flex flex-col overflow-hidden rounded-[28px] p-6"
@@ -309,10 +317,10 @@ function FeaturedCard({
 
       {/* link rows */}
       <div className={`${inter.className} relative mt-auto flex flex-col gap-2 pt-6`}>
-        {links.map((label) => (
+        {recent_blogs?.map((label, idx) => (
           <a
-            key={label}
-            href="#"
+            key={idx}
+            href={`/blogs/${label}`}
             className="group flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-colors"
             style={{ background: brand.paper, color: brand.ink }}
           >

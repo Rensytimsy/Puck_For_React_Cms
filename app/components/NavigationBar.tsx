@@ -65,15 +65,15 @@ export default function NavBar() {
 
   return (
     <nav
-      className="sticky top-0 z-[100] w-full px-6 py-4 md:px-12 bg-[#F10086]"
+      className="sticky top-0 z-[100] w-full px-6 py-4 md:px-12 bg-[#711A75]"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4">
         {/* Logo */}
         <a href="/" className="flex shrink-0 items-center gap-2">
           <img
-            src="/assets/cd-logo-transparent.png"
+            src="/assets/cd-logo-remake-2.png"
             alt="Carol the Digital Coach"
-            className="max-h-15 w-auto"
+            className="absolute max-h-35 w-auto"
           />
         </a>
 
@@ -113,7 +113,7 @@ export default function NavBar() {
       {/* Mobile panel */}
       <div
         id="mobile-menu"
-        className="absolute bg-[#F10086] left-0 right-0 h-screen transition-[max-height,opacity] duration-300 ease-out md:hidden"
+        className="absolute bg-[#F10086] left-0 right-0 top-18 h-screen transition-[max-height,opacity] duration-300 ease-out md:hidden"
         style={{ maxHeight: open ? 320 : 0, opacity: open ? 1 : 0 }}
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-1 pb-4 pt-4">

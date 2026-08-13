@@ -6,7 +6,7 @@
 import { useState, useEffect } from "react";
 import { GetBlogs } from "../lib/get_cms_data";
 import { ArrowRight } from "lucide-react";
-import { dm_sans, dm_serif_text, space_grotesk, merriweather } from "../lib/fonts";
+import { dm_sans, dm_serif_text, space_grotesk, merriweather, fraunces } from "../lib/fonts";
 import BlogHeroSection from "./components/blogHeroSection";
 
 import {
@@ -67,8 +67,13 @@ export default function HomePage({
 
 
   const [activeCategory, setActiveCategory] = useState(0);
+  const [newBlog, setNewBlog] = useState<boolean>(false);
+  const [contentTitle, setContentTitle] = useState<string>("")
+  const [contentCategory, setContentCategory] = useState<string[]>(["videos", "articles", "blogs"]);
+  const [selectedCategory, setSelectedCategory] = useState<string>("")
 
-  // console.log(blogs)
+  const formatted_content_title = contentTitle.split(" ").join("_")
+  console.log(selectedCategory)
 
 
   return (
@@ -81,9 +86,78 @@ export default function HomePage({
           .font-display { font-family: 'Fraunces', serif; }
           .font-mono-brand { font-family: 'JetBrains Mono', monospace; }
         `}</style>
+        <div className="relative mt-1">
+          <button
+            onClick={() => setNewBlog(true)}
+            className={`${dm_sans.className} absolute right-0 border p-2 bg-[#711A75] text-white hover:cursor-pointer hover:bg-[#711A75]/70 rounded-md`}>Add Content</button>
+        </div>
+
+        {/* Create new blog div modal */}
+        {newBlog && (
+          <div
+            onClick={() => setNewBlog(false)}
+            className={`${dm_sans.className} fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4`}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl border border-gray-100 transition-all"
+            >
+
+              {/* Modal Header */}
+              <div className="mb-5 flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-gray-900">Add New Content</h3>
+                <button onClick={() => setNewBlog(false)} className="text-gray-400 hover:text-gray-600">&times;</button>
+              </div>
+
+              <div className="space-y-4">
+                {/* Content Type Selector */}
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-gray-500 mb-1">
+                    Content Type
+                  </label>
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                    className="w-full bg-white px-3 py-2 text-sm text-gray-900 outline-none border-b-2 border-b-[#711A75] capitalize"
+                  >
+                    {contentCategory.map((c, i) => (
+                      <option key={i} value={c} className="capitalize">
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Content Title Input */}
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-gray-500 mb-1">
+                    Title
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Provide content name..."
+                    className="w-full outline-none border-b-2 border-b-[#711A75] px-3 py-2 text-sm text-gray-900 placeholder-gray-400 "
+                    onChange={(e) => setContentTitle(e.target.value)}
+                  />
+                </div>
+
+                {/* Action Buttons */}
+                <div className="pt-2 flex justify-end gap-2">
+                  <a href={`/${selectedCategory}/${formatted_content_title}/edit`}>
+                    <button
+                      className="w-full rounded-lg bg-[#711A75] px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#F10086]/80 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-colors">
+                      Proceed to Edit
+                    </button>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        )}
 
         {/* Blog hero section field  */}
-        <BlogHeroSection blogs={blogs}/>
+        <BlogHeroSection blogs={blogs} />
 
 
 
@@ -122,13 +196,13 @@ export default function HomePage({
 
                 <div className="mt-8 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    {/* <img
-                      src={blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.avatarUrl}
-                      alt={blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props}
+                    <img
+                      src={blogs[0].data.data.content ? blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.avatarUrl : "data:image/jpeg;base64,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"}
+                      alt={blogs[0].data.data.content ? blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.avatarUrl : "data:image/jpeg;base64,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"}
                       className="h-9 w-9 rounded-full object-cover ring-1 text-white ring-[#F582A7]/30"
-                    /> */}
+                    />
                     <div>
-                      {/* <p className={`${merriweather.className} text-sm font-medium text-white`}>{blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.name}</p> */}
+                      <p className={`${merriweather.className} text-sm font-medium text-white`}>{blogs[0].data.data.content ? blogs[0].data.data.content.filter(item => item?.type === 'AuthorBio')[0].props.name : "Carol Muiruri"}</p>
                       <p className="flex items-center gap-1 text-xs text-white">
                         <Clock size={11} /> {blogs[1].data.data.content[0].props.readTime}
                       </p>
@@ -281,15 +355,6 @@ export default function HomePage({
             </div>
           </div>
         </section>
-
-        {/* ── FOOTER STRIP ─────────────────────────────────────────────── */}
-        <footer className="bg-black px-6 md:px-12 py-8  min-w-8xl">
-          <div className="flex flex-col items-center justify-between gap-4 text-xs text-white md:flex-row">
-            <p>© {new Date().getFullYear()} — All rights reserved.</p>
-            <p className="font-mono-brand">Built with care, one issue at a time.</p>
-            <p className="font-mono-brand">Powered By RtStudio Tech</p>
-          </div>
-        </footer>
       </div>
     </div>
   );

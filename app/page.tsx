@@ -2,6 +2,7 @@ import HomePage from "./homepage"
 import { unstable_cache } from "next/cache";
 import {prisma} from "../lib/prisma";
 import BlogHeroSection from './components/blogHeroSection';
+import Footer from "./components/footer";
 
 export const GetBlogs = unstable_cache(
     async() => {
@@ -20,6 +21,7 @@ export default async function Page(){
     return (
     <div>
         <HomePage blogs={data}/>
+        <Footer />
     </div>
 )
 }

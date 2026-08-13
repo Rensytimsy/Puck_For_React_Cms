@@ -46,7 +46,7 @@ function EditorLayout({ path }: { path: string }) {
   return (
     <div className="flex h-screen flex-col bg-gray-200 font-sans text-slate-100">
       {/* Top Navbar */}
-      <header className="flex h-14 items-center justify-between border-b border-slate-800 bg-[#F10086] px-6">
+      <header className="flex h-14 items-center justify-between border-b border-slate-800 bg-[#711A75] px-6">
         <div className="flex items-center gap-3">
 
         </div>
@@ -72,7 +72,7 @@ function EditorLayout({ path }: { path: string }) {
           <button
             type="button"
             onClick={handlePublish}
-            className="flex p -2 space-x-8  rounded bg-[#711A75] px-4 py-1.5 text-md font-semibold text-white transition-colors hover:bg-[#711A75]/80"
+            className="flex p -2 space-x-8  rounded bg-[#F10086] px-4 py-1.5 text-md font-semibold text-white transition-colors hover:bg-[#F10086]/80"
           >
             Publish
             <LoaderCircle

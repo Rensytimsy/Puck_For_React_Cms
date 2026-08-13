@@ -32,7 +32,7 @@ export default function RootLayout({
           <div className="flex flex-col md:flex-row gap-4">
             
             {/* Left Sidebar - Blog List */}
-            <aside className="w-full md:w-54 lg:w-52 flex-shrink-0">
+            {/* <aside className="w-full md:w-54 lg:w-52 flex-shrink-0">
               <div className="md:sticky md:top-24">
                 <div className="bg-white rounded-lg p-4">
                   <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
@@ -73,7 +73,7 @@ export default function RootLayout({
                   </nav>
                 </div>
               </div>
-            </aside>
+            </aside> */}
 
             {/* Main Content */}
             <main className="flex-1 min-w-0">
@@ -83,7 +83,7 @@ export default function RootLayout({
             </main>
 
             {/* Right Sidebar - Categories */}
-            <aside className="w-full md:w-52 lg:w-52 flex-shrink-0">
+            {/* <aside className="w-full md:w-52 lg:w-52 flex-shrink-0">
               <div className="md:sticky md:top-24">
                 <div className="bg-white  p-4">
                   <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
@@ -125,16 +125,11 @@ export default function RootLayout({
                       Node.js
                       <span className="ml-1 text-blue-700">(3)</span>
                     </a>
-                    {/* <a 
-                      href="/categories" 
-                      className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium  text-blue-600 hover:bg-gray-200 transition-colors"
-                    >
-                      View All
-                    </a> */}
+
                   </div>
                 </div>
               </div>
-            </aside>
+            </aside> */}
           </div>
         </div>
 

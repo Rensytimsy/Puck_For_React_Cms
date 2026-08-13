@@ -1,0 +1,9 @@
+flowchart LR
+A[puck page] -->| passes data to | B[puck client]
+C[puck pag editor] -->| passes data to | D[puck client editor]
+%% F{File Storage} --> B
+%% F{File Storage} --> D
+E(Routing) --> A 
+E(Routing) --> C 
+
+

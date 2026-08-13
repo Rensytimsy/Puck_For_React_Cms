@@ -1,3 +1,4 @@
+import Footer from "../components/footer";
 import "../styles.css"
 
 
@@ -12,6 +13,7 @@ export default function RootLayout({
             <body>
                 {children}
             </body>
+            <Footer/>
         </html>
     )
 }

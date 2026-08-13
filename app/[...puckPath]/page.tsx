@@ -2,6 +2,7 @@ import { Client } from "./client";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getPage } from "../../lib/get-page";
+import Link from "next/link"
 
 export async function generateMetadata({
   params,
@@ -11,12 +12,14 @@ export async function generateMetadata({
   const { puckPath = [] } = await params;
 
   const path = `/${puckPath.join("/")}`;
+  const pageTitle = path.split("/")[2];
 
   const page = await getPage(path);
-  // console.log(page.root.props)
+  
 
   return {
-    title: page?.root?.props?.title ?? "Untitled Page",
+    title: pageTitle,
+    description: pageTitle
   };
 }
 
@@ -30,13 +33,22 @@ export default async function Page({
   const path = `/${puckPath.join("/")}`;
 
   const data = await getPage(path);
-  console.log(data);
 
   if (!data) {
     notFound();
   }
 
-  return <Client data={data} />;
+  return (
+    <div>
+      {/* <Link href={{pathname: `${path}/edit`}}>
+        Edit Blog
+      </Link> */}
+      <div>
+        <a className="text-blue-500 underline" href={`${path}/edit`}>Edit Blog Page</a>
+      </div>
+      <Client data={data} />  
+    </div>
+  );
 }
 
 // Force static rendering

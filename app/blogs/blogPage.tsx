@@ -163,7 +163,6 @@ function FloatingMetaCard({
 function FeaturedPost({ post }: { post: HeroPostProps[] }) {
     const {id, path, data, createdAt, updatedAt} = post[post.length - 1];
     const current_date = new Date().getDate();
-    // const uploaded_date = createdAt.split("-")[2].slice(0, 2);
 
   return (
     <section className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20 ${fraunces.className}`}>
@@ -251,7 +250,7 @@ function PostCard({ post }: { post: HeroPostProps }) {
             #{post.data.data.content[0].props.category}
           </span>
           <span className="text-[#EDE1E6]">·</span>
-          <span className="text-[#6B5A63] text-[11px]">{post.createdAt.split("-").slice(0, 2).join("-")}</span>
+          <span className="text-[#6B5A63] text-[11px]">{post.createdAt}</span>
         </div>
 
         <h3

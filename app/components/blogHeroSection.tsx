@@ -263,7 +263,6 @@ function FeaturedCard({
 }) {
 
   const recent_blogs = allblogs?.slice(0, 3).map((b, i) => b?.path.split("/").slice(2, b.path.length));
-  console.log(recent_blogs)
 
   return (
     <article

@@ -13,9 +13,9 @@ const C = {
 } as const;
 
 const links = [
-  { label: "Blogs", href: "#blogs" },
-  { label: "Articles", href: "#articles" },
-  { label: "Videos", href: "#videos" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Articles", href: "/articles" },
+  { label: "Videos", href: "/videos" },
 ];
 
 const IconMenu = ({ open }: { open: boolean }) => (

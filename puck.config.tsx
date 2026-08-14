@@ -172,12 +172,12 @@ export const config: Config<BlogProps, RootProps> = {
           <main className="max-w-3xl mx-auto px-6 py-12 space-y-8">
             {children}
           </main>
-
+{/* 
           {showAuthorAtBottom && (
             <footer className="max-w-3xl mx-auto px-6 pb-16 pt-8 border-t border-slate-100 text-center text-sm text-slate-500">
-              <p>Thanks for reading! Shared via Puck CMS.</p>
+              <p>Thanks for reading!, from carol the digital coach</p>
             </footer>
-          )}
+          )} */}
         </article>
       );
     },

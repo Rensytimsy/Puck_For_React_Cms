@@ -1,5 +1,6 @@
 import "../styles.css";
 import { SquareArrowRightExit } from "lucide-react";
+import Footer from "../components/footer";
 
 export default function RootLayout({
   children,
@@ -134,14 +135,7 @@ export default function RootLayout({
         </div>
 
         {/* Footer */}
-        <footer className="mt-12 border-t bg-black">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
-              <p>© 2026 CarolTheDigitalCoach. All rights reserved.</p>
-              <p><a href="www.rtstudio.tech" className="hover:text-gray-900 transition-colors">Powered By RtStudio</a></p>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

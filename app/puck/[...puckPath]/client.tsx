@@ -6,6 +6,7 @@ import config from "../../../puck.config";
 import { LoaderCircle } from "lucide-react";
 import { use, useState } from "react";
 import { usePathname } from "next/navigation";
+// import { revalidateTag } from "next/cache";
 
 
 // import "@measured/puck/puck.css";
@@ -114,7 +115,6 @@ function EditorLayout({ path }: { path: string }) {
 
 // --- Exported Main Client Wrapper ---
 export function Client({ path, data }: { path: string; data: Partial<Data> }) {
-  console.log(data); //eslint-disable-line
 
   const initialData = (data || data || { content: [], root: {} }) as Data;
 
@@ -129,6 +129,7 @@ export function Client({ path, data }: { path: string; data: Partial<Data> }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ path, data: publishedData }),
         });
+
       }}
     >
       <EditorLayout path={path} />

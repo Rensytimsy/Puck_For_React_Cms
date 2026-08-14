@@ -82,7 +82,6 @@ export default function HomePage({
   const [selectedCategory, setSelectedCategory] = useState<string>("")
 
   const formatted_content_title = contentTitle.split(" ").join("_")
-  console.log(blogs)
 
 
   return (

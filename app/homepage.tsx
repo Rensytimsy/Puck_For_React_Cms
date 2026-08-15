@@ -81,7 +81,10 @@ export default function HomePage({
   const [contentCategory, setContentCategory] = useState<string[]>(["videos", "articles", "blogs"]);
   const [selectedCategory, setSelectedCategory] = useState<string>("")
 
-  const formatted_content_title = contentTitle.split(" ").join("_")
+  const formatted_content_title = contentTitle
+  .trim()
+  .match(/\w+/g)
+  ?.join("-") ?? "";
 
 
   return (

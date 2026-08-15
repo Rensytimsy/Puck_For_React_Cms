@@ -55,7 +55,7 @@ type HeroPostProps = {
       zones: any
     }
   },
-  createdAt: string,
+  createdAt: string | Date,
   updatedAt: Date | string
 }
 
@@ -162,14 +162,14 @@ function FloatingMetaCard({
 
 function FeaturedPost({ post }: { post: HeroPostProps[] }) {
     const {id, path, data, createdAt, updatedAt} = post[post.length - 1];
-    const current_date = new Date().getDate();
+    // const current_date = new Date().getDate();
 
   return (
     <section className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-20 ${fraunces.className}`}>
       <div className="relative">
         <div className="rounded-[28px] overflow-hidden shadow-[0_24px_60px_-20px_rgba(24,10,10,0.35)]">
           <img
-            src={data.data.content[0].props.coverImageUrl}
+            src={data.data.content[0]?.props.coverImageUrl}
             alt=""
             className="w-full h-[340px] sm:h-[400px] object-cover"
           />
@@ -183,13 +183,13 @@ function FeaturedPost({ post }: { post: HeroPostProps[] }) {
         /> */}
         <FloatingMetaCard
           label="Category"
-          value={data.data.content[0].props.category}
+          value={data.data.content[0]?.props.category}
           barColor="#711A75"
           className={`${dm_sans.className} top-[46%] -right-6 hidden sm:block rotate-[1.5deg]`}
         />
         <FloatingMetaCard
           label="Published"
-          value={formatDate(createdAt)}
+          value={""}
           barColor="#F10086"
           className={`${dm_sans.className} -bottom-6 left-6 rotate-[-1deg]`}
         />
@@ -211,11 +211,11 @@ function FeaturedPost({ post }: { post: HeroPostProps[] }) {
           className="text-[#180A0A] text-[2.1rem] sm:text-[2.6rem] leading-[1.08] font-semibold mb-5"
           style={{ fontFamily: "'Fraunces', serif" }}
         >
-          {data.data.content[0].props.title}
+          {data.data.content[0]?.props.title}
         </h1>
 
         <p className="text-[#6B5A63] text-[1.05rem] leading-relaxed mb-7 max-w-[46ch]">
-          {data.data.content[0].props?.subtitle}
+          {data.data.content[0]?.props.subtitle}
         </p>
 
         
@@ -237,7 +237,7 @@ function PostCard({ post }: { post: HeroPostProps }) {
       <a href={`${post.path}`} className="block p-2 min-h-96">
         <div className="rounded-2xl overflow-hidden mb-4">
           <img
-            src={post.data.data.content[0].props.coverImageUrl}
+            src={post.data?.data?.content[0]?.props?.coverImageUrl}
             alt=""
             className="w-full h-[190px] object-cover transition-transform duration-300 group-hover:scale-[1.04]"
           />
@@ -247,29 +247,29 @@ function PostCard({ post }: { post: HeroPostProps }) {
           <span
             className="text-black text-[11px] font-semibold tracking-[0.06em] uppercase"
           >
-            #{post.data.data.content[0].props.category}
+            #{post.data?.data?.content[0]?.props?.category}
           </span>
           <span className="text-[#EDE1E6]">·</span>
-          <span className="text-[#6B5A63] text-[11px]">{post.createdAt}</span>
+          {/* <span className="text-[#6B5A63] text-[11px]">{formatDate(post.createdAt)}</span> */}
         </div>
 
         <h3
           className="text-black hover:text-[#180A0A] text-[1.2rem] leading-snug font-semibold mb-2 group-hover:text-[#711A75] transition-colors"
         >
-          {post.data.data.content[0].props.title}
+          {post.data?.data?.content[0]?.props?.title}
         </h3>
 
         <p className="text-[#6B5A63] text-sm leading-relaxed mb-4 line-clamp-2">
-          {post.data.data.content[0].props?.subtitle}
+          {post.data?.data?.content[0]?.props?.subtitle}
         </p>
       </a>
 
       <div className={`flex items-center justify-between ${dm_sans.className}`}>
         <div className="flex items-center gap-2">
           <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[#711A75] text-white text-[11px] font-semibold">
-            {post.data.data.content.filter((c) => c.type == "AuthorBio")[0].props.name.split(" ").map((n) => n[0])}
+            {post.data?.data?.content.filter((c) => c.type == "AuthorBio")[0]?.props?.name.split(" ").map((n) => n[0])}
           </span>
-          <span className="text-[#180A0A] text-sm font-medium">{post.data.data.content.filter((c) => c.type == "AuthorBio")[0].props.name}</span>
+          <span className="text-[#180A0A] text-sm font-medium">{post.data?.data?.content.filter((c) => c.type == "AuthorBio")[0]?.props?.name}</span>
         </div>
         
           <a href={`${post.path}`}
@@ -352,8 +352,6 @@ export default function JournalIndexPage({
             ))}
           </div>
 
-          {/* TODO: wire to Puck CMS pagination (cursor or offset, depending
-              on what the blog list endpoint returns) once the API is live. */}
         </section>
       </div>
     </div>

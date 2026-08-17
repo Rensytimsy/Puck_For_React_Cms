@@ -1,6 +1,7 @@
 "use client"
 import React from "react";
 import { dm_sans } from "../../lib/fonts";
+import { usePathname } from "next/navigation";
 
 // ---- Design tokens (Carol the Digital Coach brand) ----
 const COLORS = {
@@ -41,9 +42,12 @@ const socials = [
 ];
 
 export default function Footer() {
+  let avoidPath = "/edit";
+  const path = usePathname();
+
   return (
     <footer 
-    className={`${dm_sans.className} rounded-tr-4xl rounded-tl-4xl`}
+    className={` ${path.includes(avoidPath) ? "hidden" : `rounded-tr-4xl rounded-tl-4xl ${dm_sans.className}`}`}
     style={{ background: COLORS.plum, color: COLORS.paper}}>
       {/* CTA band */}
       <div

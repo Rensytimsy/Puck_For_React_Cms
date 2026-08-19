@@ -1,0 +1,20 @@
+flowchart TD
+    A[Incoming request to Django] --> B{HTTP method safe?<br/>GET / HEAD / OPTIONS}
+    B -->|yes| C[Skip CSRF check<br/>must not mutate state]
+    B -->|no — POST/PUT/PATCH/DELETE| D{Session cookie valid?}
+    D -->|no| E[401 / redirect to login<br/>identity layer failed]
+    D -->|yes| F{X-CSRFToken header present?}
+    F -->|no| G[403 CSRF_FAILED<br/>missing token]
+    F -->|yes| H{Header value ==<br/>csrftoken cookie value?}
+    H -->|no| I[403 CSRF_FAILED<br/>mismatch — likely forged request]
+    H -->|yes| J{Origin / Referer in<br/>CSRF_TRUSTED_ORIGINS?}
+    J -->|no| K[403 — untrusted origin]
+    J -->|yes| L[Request proceeds to view<br/>both layers passed]
+
+    C --> L
+
+    style E fill:#faa,stroke:#c00
+    style G fill:#faa,stroke:#c00
+    style I fill:#faa,stroke:#c00
+    style K fill:#faa,stroke:#c00
+    style L fill:#afa,stroke:#0a0

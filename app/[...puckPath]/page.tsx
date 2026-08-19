@@ -18,7 +18,7 @@ export async function generateMetadata({
   
 
   return {
-    title: pageTitle,
+    title: page?.root?.props?.title,
     description: pageTitle
   };
 }
@@ -39,14 +39,16 @@ export default async function Page({
   }
 
   return (
-    <div>
+    <div className="max-w-screen flex flex-row justify-center align-center">
       {/* <Link href={{pathname: `${path}/edit`}}>
         Edit Blog
       </Link> */}
-      <div>
-        <a className="text-blue-500 underline" href={`${path}/edit`}>Edit Blog Page</a>
+      <div className="max-w-5xl">
+        <div>
+          <a className="text-blue-500 underline" href={`${path}/edit`}>Edit article Page</a>
+        </div>
+        <Client data={data} />  
       </div>
-      <Client data={data} />  
     </div>
   );
 }

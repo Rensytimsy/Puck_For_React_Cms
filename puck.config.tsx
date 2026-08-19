@@ -322,11 +322,11 @@ export const config: Config<BlogProps, RootProps> = {
         title: "Building Modern Web Applications",
         subtitle: "A deep dive into block-based CMS architecture and React components.",
         category: "online work",
-        publishedAt: `Year: ${year}, Month: ${month}, Date: ${date}`,
+        publishedAt: `${date} / ${month} / ${year}`,
         // readTime: "5 min read",
         coverImageUrl: "",
         authorName: "Carol Muthoni",
-        authorAvatarUrl: "",
+        authorAvatarUrl: "data:image/jpeg;base64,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",
         tags: [{ tag: "React" }, { tag: "CMS" }],
       },
       render: ({ title, subtitle, category, publishedAt, readTime, coverImageUrl, authorName, authorAvatarUrl, tags }) => (
@@ -495,11 +495,11 @@ export const config: Config<BlogProps, RootProps> = {
       defaultProps: { title: "Section Heading", anchorId: "", level: "h2" },
       render: ({ title, anchorId, level }) => {
         const id = anchorId || undefined;
-        const base = "font-serif font-bold text-[#180A0A] scroll-mt-24";
-        if (level === "h1") return <h1 id={id} className={`${base} text-4xl pt-4`}>{title}</h1>;
-        if (level === "h3") return <h3 id={id} className={`${base} text-2xl pt-4`}>{title}</h3>;
-        if (level === "h4") return <h4 id={id} className={`${base} text-xl pt-2`}>{title}</h4>;
-        return <h2 id={id} className={`${base} text-3xl pt-6 tracking-tight`}>{title}</h2>;
+        const base = `${fraunces.className} font-extrabold text-black scroll-mt-24`;
+        if (level === "h1") return <h1 id={id} className={`${fraunces.className} font-extrabold text-4xl pt-4`}>{title}</h1>;
+        if (level === "h3") return <h3 id={id} className={`${fraunces.className} font-extrabold text-2xl pt-4`}>{title}</h3>;
+        if (level === "h4") return <h4 id={id} className={`${fraunces.className} font-extrabold text-xl pt-2`}>{title}</h4>;
+        return <h2 id={id} className={`${fraunces.className} text-3xl pt-6 font-extrabold tracking-tight`}>{title}</h2>;
       },
     },
 
@@ -519,7 +519,7 @@ export const config: Config<BlogProps, RootProps> = {
       },
       render: ({ text }) => (
         <p
-          className="text-lg mt-4 mb-6 leading-8 text-[#180A0A]/80 font-normal [&_a]:text-[#F10086] [&_a]:underline [&_a]:text-blue-500 [&_a]:underline-offset-2 [&_strong]:font-bold [&_strong]:text-[#180A0A]"
+          className="text-lg mt-2 mb-4 leading-8 text-[#180A0A]/80 font-normal [&_a]:text-[#F10086] [&_a]:underline [&_a]:text-blue-500 [&_a]:underline-offset-2 [&_strong]:font-bold [&_strong]:text-[#180A0A]"
           dangerouslySetInnerHTML={{ __html: text }}
         />
       ),
@@ -661,7 +661,7 @@ export const config: Config<BlogProps, RootProps> = {
       render: ({ style, items }) => {
         if (style === "checked") {
           return (
-            <ul className="space-y-2 my-4">
+            <ul className={`space-y-2 my-4 ${dm_sans.className}`}>
               {items.map((item, i) => (
                 <li key={i} className="flex items-start gap-2 text-lg text-[#180A0A]/80">
                   <span className="mt-1.5 w-4 h-4 flex-shrink-0 rounded border border-[#711A75]/40 bg-[#711A75]/10" />
@@ -673,7 +673,7 @@ export const config: Config<BlogProps, RootProps> = {
         }
         const Tag = style === "numbered" ? "ol" : "ul";
         return (
-          <Tag className={`my-4 pl-6 space-y-2 text-lg text-[#180A0A]/80 marker:text-[#F10086] ${style === "numbered" ? "list-decimal" : "list-disc"}`}>
+          <Tag className={`my-4 pl-6 ${dm_sans.className} space-y-2 text-lg text-[#180A0A]/80 marker:text-[#F10086] ${style === "numbered" ? "list-decimal" : "list-disc"}`}>
             {items.map((item, i) => (
               <li key={i}>{item.text}</li>
             ))}

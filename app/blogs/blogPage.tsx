@@ -175,12 +175,12 @@ function FeaturedPost({ post }: { post: HeroPostProps[] }) {
           />
         </div>
 
-        {/* <FloatingMetaCard
+        <FloatingMetaCard
           label="Est. read"
-          value={`${post.readingTimeMinutes} min`}
+          value={`${20} min`}
           barColor="#F10086"
           className="-top-5 right-6 rotate-[-2deg]"
-        /> */}
+        /> 
         <FloatingMetaCard
           label="Category"
           value={data.data.content[0]?.props.category}
@@ -215,7 +215,7 @@ function FeaturedPost({ post }: { post: HeroPostProps[] }) {
         </h1>
 
         <p className="text-[#6B5A63] text-[1.05rem] leading-relaxed mb-7 max-w-[46ch]">
-          {data.data.content[0]?.props.subtitle}
+          {data.data.content[0]?.props.subtitle.slice(0, 150)} ...
         </p>
 
         

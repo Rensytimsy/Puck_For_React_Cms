@@ -44,9 +44,9 @@ export default async function Page({
         Edit Blog
       </Link> */}
       <div className="max-w-5xl">
-        <div>
+        {/* <div>
           <a className="text-blue-500 underline" href={`${path}/edit`}>Edit article Page</a>
-        </div>
+        </div> */}
         <Client data={data} />  
       </div>
     </div>

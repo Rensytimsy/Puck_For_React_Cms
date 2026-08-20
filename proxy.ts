@@ -1,9 +1,23 @@
 import { NextResponse } from "next/server";
 
 import type { NextRequest } from "next/server";
+import { getLoggedInUser } from "./auth.config";
 
 export async function proxy(req: NextRequest) {
   const res = NextResponse.next({ request: req });
+
+  const { message, user } = await getLoggedInUser();
+  // console.log(await getLoggedInUser())
+
+
+  if (req.nextUrl.pathname.endsWith("/edit")) {
+    if (!user && !user?.super_user){
+      return NextResponse.redirect(new URL("/", req.url))
+    }else if(!getLoggedInUser){
+      return NextResponse.redirect(new URL("/", req.url))
+    }
+  }
+
 
   if (req.method === "GET") {
     // Rewrite routes that match "/[...puckPath]/edit" to "/puck/[...puckPath]"

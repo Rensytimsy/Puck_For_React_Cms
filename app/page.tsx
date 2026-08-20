@@ -4,6 +4,8 @@ import {prisma} from "../lib/prisma";
 import BlogHeroSection from './components/blogHeroSection';
 import Footer from "./components/footer";
 import {Metadata} from "next"
+import { getLoggedInUser } from "../auth.config";
+
 
 const metadata:Metadata = {
     title: {
@@ -27,10 +29,11 @@ export const GetBlogs = unstable_cache(
 )
 
 export default async function Page(){
-    const data = await GetBlogs()
+    const data = await GetBlogs();
+    const isLoggedIn = await getLoggedInUser()
     return (
     <div>
-        <HomePage blogs={data}/>
+        <HomePage blogs={data} authDetails={isLoggedIn}/>
         <Footer />
     </div>
 )

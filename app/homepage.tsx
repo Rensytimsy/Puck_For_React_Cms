@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 import { dm_sans, dm_serif_text, space_grotesk, merriweather, fraunces } from "../lib/fonts";
 import BlogHeroSection from "./components/blogHeroSection";
 import { Metadata } from "next";
+import { getLoggedInUser } from "../auth.config";
 
 const metadata:Metadata = {
   title: {
@@ -71,7 +72,8 @@ const C = {
 
 
 export default function HomePage({
-  blogs
+  blogs,
+  authDetails
 }: any) {
 
 
@@ -81,10 +83,13 @@ export default function HomePage({
   const [contentCategory, setContentCategory] = useState<string[]>(["videos", "articles", "blogs"]);
   const [selectedCategory, setSelectedCategory] = useState<string>("")
 
+  const {message, user} = authDetails;
+
   const formatted_content_title = contentTitle
   .trim()
   .match(/\w+/g)
   ?.join("-") ?? "";
+
 
 
   return (
@@ -97,11 +102,11 @@ export default function HomePage({
           .font-display { font-family: 'Fraunces', serif; }
           .font-mono-brand { font-family: 'JetBrains Mono', monospace; }
         `}</style>
-        <div className="relative mt-1">
+        {user?.super_user && <div className="relative mt-1">
           <button
             onClick={() => setNewBlog(true)}
             className={`${dm_sans.className} absolute right-0 border p-2 bg-[#711A75] text-white hover:cursor-pointer hover:bg-[#711A75]/70 rounded-md`}>Add Content</button>
-        </div>
+        </div>}
 
         {/* Create new blog div modal */}
         {newBlog && (

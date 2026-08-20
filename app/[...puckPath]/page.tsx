@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getPage } from "../../lib/get-page";
 import Link from "next/link"
+import { getLoggedInUser } from "../../auth.config";
 
 export async function generateMetadata({
   params,
@@ -23,16 +24,25 @@ export async function generateMetadata({
   };
 }
 
+const getAutUser = async() => {
+  return await getLoggedInUser()
+}
+
 export default async function Page({
   params,
 }: {
   params: Promise<{ puckPath: string[] }>;
 }) {
+
+  const res = await getAutUser();
+  // console.log(res)
+
   const { puckPath = [] } = await params;
 
   const path = `/${puckPath.join("/")}`;
 
   const data = await getPage(path);
+
 
   if (!data) {
     notFound();
